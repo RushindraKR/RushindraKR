@@ -11,6 +11,7 @@
   <img src="https://img.shields.io/badge/Verilator-4B4B4B?style=flat-square" alt="Verilator">
   <img src="https://img.shields.io/badge/Yosys-4B4B4B?style=flat-square" alt="Yosys">
   <img src="https://img.shields.io/badge/nextpnr-4B4B4B?style=flat-square" alt="nextpnr">
+  <img src="https://img.shields.io/badge/OpenROAD-4B4B4B?style=flat-square" alt="OpenROAD">
   <img src="https://img.shields.io/badge/SKY130-4B4B4B?style=flat-square" alt="SkyWater SKY130">
   <img src="https://img.shields.io/badge/FPGA-Artix--7%20%7C%20ECP5-4B4B4B?style=flat-square" alt="FPGA">
 </p>
@@ -39,6 +40,15 @@ Hardware for the core op of LLMs: softmax(QKᵀ/√d + mask)·V on int8 data, in
 - Built-in causal masking that skips masked keys (about 1.5× faster on causal attention)
 - **93%** MAC utilization, 23.8 GOPS at 200 MHz; **224/224** tests bit-exact with the golden model
 - AXI4-Lite interface with a bare-metal C driver; ~12k LUTs on a Xilinx 7-series (fits an Artix-7 / Zynq-7020)
+
+### 🧱 [RV32IM core: RTL to GDSII](https://github.com/RushindraKR/RV32IM-5-Stage-Pipelined-RISC-V-Core)
+A 5-stage pipelined RISC-V core taken all the way to a physical layout.
+- Forwarding, load-use hazard detection and a multi-cycle hardware multiply/divide unit; 41/41 self-checking tests pass
+- Full open-source physical flow on the **Nangate45** 45nm library with Yosys, **OpenROAD** and KLayout: floorplan, placement, CTS, routing and GDSII
+- ~28k standard cells, 100% global routing with 0% overflow; also includes a Cadence Genus/Innovus script set
+
+### Also
+- 🔐 [aes-128-verilog](https://github.com/RushindraKR/aes-128-verilog): FIPS-197 AES-128 encryption core in Verilog, checked against standard test vectors
 
 ---
 
